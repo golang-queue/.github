@@ -1,0 +1,56 @@
+name: Bug report
+description: Report something that does not work as expected
+body:
+  - type: markdown
+    attributes:
+      value: Do not report security vulnerabilities here. Follow the repository's security policy instead.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the actual and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Code to reproduce
+      description: A minimal, complete program is best.
+      render: go
+    validations:
+      required: true
+  - type: input
+    id: package-version
+    attributes:
+      label: Package version
+      placeholder: github.com/golang-queue/queue v0.6.2
+    validations:
+      required: true
+  - type: input
+    id: go-version
+    attributes:
+      label: Go version
+      description: Output of `go version`.
+    validations:
+      required: true
+  - type: dropdown
+    id: backend
+    attributes:
+      label: Backend
+      options:
+        - Ring buffer (default)
+        - NSQ
+        - NATS
+        - Redis Pub/Sub
+        - Redis Streams
+        - RabbitMQ
+        - Custom worker
+        - Not applicable
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or stack trace
+      description: Remove credentials and other sensitive data first.
+      render: text
